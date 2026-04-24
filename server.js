@@ -16,16 +16,16 @@ app.get('/api/employees', async (req, res) => {
 });
 
 app.post('/api/employees', async (req, res) => {
-  const { full_name, position, department, email, phone, location, hired_at, status } = req.body;
+  const { full_name, position, department, email, phone, location, hired_at, status, salary } = req.body;
   if (!full_name || !position || !department || !email || !hired_at || !status) {
     return res.status(400).json({ error: 'Vui lòng cung cấp đủ thông tin bắt buộc.' });
   }
 
   try {
     const result = await db.run(
-      `INSERT INTO employees (full_name, position, department, email, phone, location, hired_at, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [full_name, position, department, email, phone || '', location || '', hired_at, status]
+      `INSERT INTO employees (full_name, position, department, email, phone, location, hired_at, status, salary)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [full_name, position, department, email, phone || '', location || '', hired_at, status, salary || 0]
     );
     const employee = await db.get('SELECT * FROM employees WHERE id = ?', [result.lastID]);
     res.status(201).json(employee);
@@ -36,15 +36,15 @@ app.post('/api/employees', async (req, res) => {
 
 app.put('/api/employees/:id', async (req, res) => {
   const { id } = req.params;
-  const { full_name, position, department, email, phone, location, hired_at, status } = req.body;
+  const { full_name, position, department, email, phone, location, hired_at, status, salary } = req.body;
   if (!full_name || !position || !department || !email || !hired_at || !status) {
     return res.status(400).json({ error: 'Vui lòng cung cấp đủ thông tin bắt buộc.' });
   }
 
   try {
     await db.run(
-      `UPDATE employees SET full_name = ?, position = ?, department = ?, email = ?, phone = ?, location = ?, hired_at = ?, status = ? WHERE id = ?`,
-      [full_name, position, department, email, phone || '', location || '', hired_at, status, id]
+      `UPDATE employees SET full_name = ?, position = ?, department = ?, email = ?, phone = ?, location = ?, hired_at = ?, status = ?, salary = ? WHERE id = ?`,
+      [full_name, position, department, email, phone || '', location || '', hired_at, status, salary || 0, id]
     );
     const employee = await db.get('SELECT * FROM employees WHERE id = ?', [id]);
     res.json(employee);

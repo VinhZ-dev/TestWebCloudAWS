@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -40,6 +41,24 @@
       </div>
     </section>
 
+    <section class="analytics-card">
+      <h2>Phân tích nhân viên</h2>
+      <div class="charts-container">
+        <div class="chart-wrapper">
+          <h3>Phân bố theo phòng ban</h3>
+          <canvas id="departmentChart"></canvas>
+        </div>
+        <div class="chart-wrapper">
+          <h3>Trạng thái nhân viên</h3>
+          <canvas id="statusChart"></canvas>
+        </div>
+        <div class="chart-wrapper">
+          <h3>Lương trung bình theo phòng ban</h3>
+          <canvas id="salaryChart"></canvas>
+        </div>
+      </div>
+    </section>
+
     <section class="controls">
       <div class="search-group">
         <input id="searchInput" type="search" placeholder="Tìm theo tên, vị trí, phòng ban..." />
@@ -57,6 +76,7 @@
           <option value="Active">Đang làm việc</option>
           <option value="Inactive">Nghỉ việc</option>
         </select>
+        <button id="exportButton" class="primary-btn">Xuất CSV</button>
       </div>
     </section>
 
@@ -71,6 +91,7 @@
               <th>Email</th>
               <th>Điện thoại</th>
               <th>Vị trí</th>
+              <th>Lương</th>
               <th>Ngày vào</th>
               <th>Trạng thái</th>
               <th>Hành động</th>
@@ -131,6 +152,10 @@
                 <option value="Inactive">Nghỉ việc</option>
               </select>
             </div>
+          </div>
+          <div class="field-group">
+            <label>Lương (VNĐ)</label>
+            <input id="salary" type="number" placeholder="50000000" min="0" step="100000" />
           </div>
 
           <div class="form-actions">

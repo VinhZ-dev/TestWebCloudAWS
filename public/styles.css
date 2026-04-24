@@ -114,6 +114,39 @@ body {
   color: #5c708d;
 }
 
+.analytics-card {
+  background: #ffffff;
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: 0 30px 80px rgba(58, 79, 114, 0.08);
+  margin-bottom: 24px;
+}
+
+.analytics-card h2 {
+  margin: 0 0 24px;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.chart-wrapper {
+  background: #f8fbff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.chart-wrapper h3 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #283243;
+}
+
 .controls {
   display: flex;
   flex-wrap: wrap;

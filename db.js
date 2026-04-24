@@ -48,8 +48,15 @@ async function init() {
     phone TEXT,
     location TEXT,
     hired_at TEXT NOT NULL,
-    status TEXT NOT NULL
+    status TEXT NOT NULL,
+    salary REAL DEFAULT 0
   )`);
+
+  try {
+    await run(`ALTER TABLE employees ADD COLUMN salary REAL DEFAULT 0`);
+  } catch (error) {
+    // Column might already exist
+  }
 
   const row = await get('SELECT COUNT(*) AS count FROM employees');
   if (row && row.count === 0) {
