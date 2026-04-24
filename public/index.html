@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản lý nhân viên</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">StaffPulse</div>
+        <div class="brand-subtitle">Quản lý nhân viên chuyên nghiệp</div>
+      </div>
+      <button id="openFormButton" class="primary-btn">Thêm Nhân Viên</button>
+    </header>
+
+    <section class="hero-card">
+      <div>
+        <h1>Đồng hành cùng đội ngũ nhân viên của bạn</h1>
+        <p>Giám sát thông tin, kết nối đội ngũ và nhanh chóng quản lý toàn bộ nhân sự từ một giao diện hiện đại.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="totalCount">0</span>
+          <span class="stat-label">Tổng nhân viên</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="activeCount">0</span>
+          <span class="stat-label">Đang làm việc</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="inactiveCount">0</span>
+          <span class="stat-label">Nghỉ việc</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-group">
+        <input id="searchInput" type="search" placeholder="Tìm theo tên, vị trí, phòng ban..." />
+      </div>
+      <div class="filter-group">
+        <select id="departmentFilter">
+          <option value="">Tất cả phòng ban</option>
+          <option value="Kinh doanh">Kinh doanh</option>
+          <option value="Marketing">Marketing</option>
+          <option value="Công nghệ">Công nghệ</option>
+          <option value="Hành chính">Hành chính</option>
+        </select>
+        <select id="statusFilter">
+          <option value="">Tất cả trạng thái</option>
+          <option value="Active">Đang làm việc</option>
+          <option value="Inactive">Nghỉ việc</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Họ tên</th>
+              <th>Chức vụ</th>
+              <th>Phòng ban</th>
+              <th>Email</th>
+              <th>Điện thoại</th>
+              <th>Vị trí</th>
+              <th>Ngày vào</th>
+              <th>Trạng thái</th>
+              <th>Hành động</th>
+            </tr>
+          </thead>
+          <tbody id="employeeTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="form-panel" id="formPanel">
+      <div class="form-card">
+        <div class="form-header">
+          <div>
+            <h2 id="formTitle">Thêm nhân viên mới</h2>
+            <p>Điền thông tin nhân viên để lưu vào hệ thống.</p>
+          </div>
+          <button id="closeFormButton" class="ghost-btn">Đóng</button>
+        </div>
+
+        <form id="employeeForm">
+          <input type="hidden" id="employeeId" />
+          <div class="field-group">
+            <label>Họ và tên</label>
+            <input id="fullName" type="text" placeholder="Phạm Minh Tuấn" required />
+          </div>
+          <div class="field-group">
+            <label>Chức vụ</label>
+            <input id="position" type="text" placeholder="Kỹ sư phần mềm" required />
+          </div>
+          <div class="field-group">
+            <label>Phòng ban</label>
+            <input id="department" type="text" placeholder="Công nghệ" required />
+          </div>
+          <div class="field-group">
+            <label>Email</label>
+            <input id="email" type="email" placeholder="example@company.com" required />
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Điện thoại</label>
+              <input id="phone" type="text" placeholder="0912 345 678" />
+            </div>
+            <div class="field-group">
+              <label>Vị trí</label>
+              <input id="location" type="text" placeholder="Hà Nội" />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label>Ngày vào</label>
+              <input id="hiredAt" type="date" required />
+            </div>
+            <div class="field-group">
+              <label>Trạng thái</label>
+              <select id="status" required>
+                <option value="Active">Đang làm việc</option>
+                <option value="Inactive">Nghỉ việc</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Lưu nhân viên</button>
+            <button type="button" class="ghost-btn" id="clearFormButton">Xóa dữ liệu</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
